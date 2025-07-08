@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.28;
 
-interface IClanker {
+interface ITokenLauncher {
     /// @notice When an unauthorized user calls a function
     error Unauthorized();
     /// @notice When the factory is deprecated
@@ -91,7 +91,7 @@ interface IClanker {
 
     event VaultUpdated(address oldVault, address newVault);
     event LiquidityLockerUpdated(address oldLocker, address newLocker);
-    event ClankerDeployerUpdated(address oldClankerDeployer, address newClankerDeployer);
+    event TokenLauncherDeployerUpdated(address oldTokenLauncherDeployer, address newTokenLauncherDeployer);
     event SetDeprecated(bool deprecated);
     event SetAdmin(address admin, bool isAdmin);
 

@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.28;
 
-import {ClankerDeployer} from "./ClankerDeployer.sol";
+import {TokenLauncherDeployer} from "./TokenLauncherDeployer.sol";
 
-import {IClanker} from "./interfaces/IClanker.sol";
-import {IClankerVault} from "./interfaces/IClankerVault.sol";
+import {ITokenLauncher} from "./interfaces/ITokenLauncher.sol";
+import {ITokenLauncherVault} from "./interfaces/ITokenLauncherVault.sol";
 import {ILpLockerv2} from "./interfaces/ILpLockerv2.sol";
 import {
     INonfungiblePositionManager,
@@ -17,37 +17,9 @@ import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
 import {TickMath} from "@uniswap/v3-core/contracts/libraries/TickMath.sol";
 
-////////////////////////////////////////////////////////////////////////////////////////////
-//                                                                                        //
-//                                                                                        //
-//                                                 /$$      /$$                           //
-//                                                | $$     | $/                           //
-//                              /$$$$$$   /$$$$$$ | $$$$$$$|_/                            //
-//                             /$$__  $$ /$$__  $$| $$__  $$                              //
-//                            | $$  \ $$| $$  \ $$| $$  \ $$                              //
-//                            | $$  | $$| $$  | $$| $$  | $$                              //
-//                            |  $$$$$$/|  $$$$$$/| $$  | $$                              //
-//                             \______/  \______/ |__/  |__/                              //
-//                                                                                        //
-//                                                                                        //
-//                                                                                        //
-//               /$$                     /$$                   /$$             /$$        //
-//              | $$                    | $$                  | $$            | $$        //
-//      /$$$$$$$| $$  /$$$$$$  /$$$$$$$ | $$   /$$        /$$$$$$$  /$$$$$$  /$$$$$$      //
-//     /$$_____/| $$ |____  $$| $$__  $$| $$  /$$/       /$$__  $$ |____  $$|_  $$_/      //
-//    | $$      | $$  /$$$$$$$| $$  \ $$| $$$$$$/       | $$  | $$  /$$$$$$$  | $$        //
-//    | $$      | $$ /$$__  $$| $$  | $$| $$_  $$       | $$  | $$ /$$__  $$  | $$ /$$    //
-//    |  $$$$$$$| $$|  $$$$$$$| $$  | $$| $$ \  $$      |  $$$$$$$|  $$$$$$$  |  $$$$/    //
-//     \_______/|__/ \_______/|__/  |__/|__/  \__/       \_______/ \_______/   \___/      //
-//                                                                                        //
-//                                                                                        //
-//                                                                                        //
-//                                                                                        //
-//                                                                                        //
-////////////////////////////////////////////////////////////////////////////////////////////
 
-/// @notice Clanker Token Launcher
-contract Clanker is Ownable, ReentrancyGuard, IClanker {
+/// @notice TokenLauncher Token Launcher
+contract TokenLauncher is Ownable, ReentrancyGuard, ITokenLauncher {
     using TickMath for int24;
 
     string constant version = "0.3.1";
@@ -63,7 +35,7 @@ contract Clanker is Ownable, ReentrancyGuard, IClanker {
     int24 public constant MAX_TICK = 887_200;
 
     ILpLockerv2 public liquidityLocker;
-    IClankerVault public vault;
+    ITokenLauncherVault public vault;
     uint256 public constant MAX_CREATOR_REWARD = 80;
     uint256 public constant MAX_VAULT_PERCENTAGE = 30;
 
@@ -101,7 +73,7 @@ contract Clanker is Ownable, ReentrancyGuard, IClanker {
         liquidityLocker = ILpLockerv2(liquidityLocker_);
 
         // vault configurations
-        vault = IClankerVault(vault_);
+        vault = ITokenLauncherVault(vault_);
 
         // enable deployments
         deprecated = false;
@@ -123,7 +95,7 @@ contract Clanker is Ownable, ReentrancyGuard, IClanker {
 
     function updateVault(address newVault) external onlyOwner {
         address oldVault = address(vault);
-        vault = IClankerVault(newVault);
+        vault = ITokenLauncherVault(newVault);
         emit VaultUpdated(oldVault, newVault);
     }
 
@@ -152,7 +124,7 @@ contract Clanker is Ownable, ReentrancyGuard, IClanker {
         returns (address tokenAddress)
     {
         if (block.chainid == tokenConfig.originatingChainId) revert OnlyNonOriginatingChains();
-        tokenAddress = ClankerDeployer.deployToken(tokenConfig, tokenAdmin, TOKEN_SUPPLY);
+        tokenAddress = TokenLauncherDeployer.deployToken(tokenConfig, tokenAdmin, TOKEN_SUPPLY);
     }
 
     // Deploy a token with a custom protocol reward recipient,
@@ -183,7 +155,7 @@ contract Clanker is Ownable, ReentrancyGuard, IClanker {
         }
 
         // deploy the token
-        tokenAddress = ClankerDeployer.deployToken(
+        tokenAddress = TokenLauncherDeployer.deployToken(
             deploymentConfig.tokenConfig, deploymentConfig.rewardsConfig.creatorAdmin, TOKEN_SUPPLY
         );
         uint256 poolSupply = TOKEN_SUPPLY;

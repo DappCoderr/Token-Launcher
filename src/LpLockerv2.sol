@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.28;
 
-import {IClanker} from "./interfaces/IClanker.sol";
+import {ITokenLauncher} from "./interfaces/ITokenLauncher.sol";
 import {ILpLockerv2} from "./interfaces/ILpLockerv2.sol";
 import {INonfungiblePositionManager} from "./interfaces/uniswapv3.sol";
 import "@openzeppelin/contracts/access/Ownable.sol";
@@ -25,7 +25,7 @@ contract LpLockerv2 is Ownable, ILpLockerv2 {
 
     constructor(
         address owner_, // owner of the contract
-        address tokenFactory_, // Address of the clanker factory
+        address tokenFactory_, // Address of the TokenLauncher factory
         address positionManager_, // Address of the position manager
         address teamRecipient_ // address to receive team portion of the rewards
     ) Ownable(owner_) {
@@ -34,7 +34,7 @@ contract LpLockerv2 is Ownable, ILpLockerv2 {
         teamRecipient = teamRecipient_;
 
         // match the factory's max creator reward
-        MAX_CREATOR_REWARD = IClanker(factory).MAX_CREATOR_REWARD();
+        MAX_CREATOR_REWARD = ITokenLauncher(factory).MAX_CREATOR_REWARD();
         if (MAX_CREATOR_REWARD == 0) {
             revert MaxCreatorRewardNotSet();
         }
@@ -282,7 +282,7 @@ contract LpLockerv2 is Ownable, ILpLockerv2 {
         override
         returns (bytes4)
     {
-        // Only Clanker Factory can send NFTs here
+        // Only TokenLauncher Factory can send NFTs here
         if (from != factory) {
             revert NotAllowed(from);
         }

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.28;
 
-interface IClankerVault {
+interface ITokenLauncherVault {
     event MinimumVaultTimeUpdated(uint256 oldVaultTime, uint256 newVaultTime);
 
     event AllocationCreated(

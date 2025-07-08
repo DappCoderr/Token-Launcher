@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.28;
 
-import {IClankerVault} from "./interfaces/IClankerVault.sol";
+import {ITokenLauncherVault} from "./interfaces/ITokenLauncherVault.sol";
 import "@openzeppelin/contracts/access/Ownable.sol";
 import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
 
-contract ClankerVault is Ownable, ReentrancyGuard, IClankerVault {
+contract TokenLauncherVault is Ownable, ReentrancyGuard, ITokenLauncherVault {
     address public factory;
     uint256 public minimumVaultTime;
 
