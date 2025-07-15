@@ -15,7 +15,6 @@ import {ERC20Votes} from "@openzeppelin/contracts/token/ERC20/extensions/ERC20Vo
 
 import {Nonces} from "@openzeppelin/contracts/utils/Nonces.sol";
 
-
 contract TokenLauncherToken is ERC20, ERC20Permit, ERC20Votes, ERC20Burnable, IERC7802 {
     error NotAdmin();
     error AlreadyVerified();

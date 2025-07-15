@@ -91,7 +91,9 @@ interface ITokenLauncher {
 
     event VaultUpdated(address oldVault, address newVault);
     event LiquidityLockerUpdated(address oldLocker, address newLocker);
-    event TokenLauncherDeployerUpdated(address oldTokenLauncherDeployer, address newTokenLauncherDeployer);
+    event TokenLauncherDeployerUpdated(
+        address oldTokenLauncherDeployer, address newTokenLauncherDeployer
+    );
     event SetDeprecated(bool deprecated);
     event SetAdmin(address admin, bool isAdmin);
 
